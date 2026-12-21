@@ -1,0 +1,18 @@
+
+{
+  "name": "playwright-automation-framework",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reusable Playwright automation framework using JavaScript",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:ui": "playwright test --ui",
+    "test:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0"
+  }
+}
