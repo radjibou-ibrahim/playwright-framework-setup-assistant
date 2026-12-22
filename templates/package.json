@@ -4,9 +4,9 @@
   "private": true,
   "description": "Reusable Playwright automation framework using JavaScript",
   "scripts": {
-    "test:examples": "playwright test --config=playwright.examples.config.js",
     "test": "playwright test",
     "test:chromium": "playwright test --project=chromium",
+    "test:examples": "playwright test --config=examples/playwright.examples.config.js",
     "test:headed": "playwright test --headed",
     "test:debug": "playwright test --debug",
     "test:ui": "playwright test --ui",

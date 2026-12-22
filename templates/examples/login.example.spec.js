@@ -1,6 +1,5 @@
-
-const { test, expect } = require("../templates/fixtures/test");
-const PageConnexion = require("./pages/PageConnexion");
+const { test, expect } = require("../fixtures/test");
+const PageConnexion = require("../pages/PageConnexion");
 
 test.describe("Exemple : authentification", () => {
   test("Connexion avec des identifiants valides", async ({ page }) => {
