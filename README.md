@@ -20,28 +20,30 @@ A reusable starting point for building and maintaining browser automation projec
 
 ```text
 playwright-framework-setup-assistant/
-├── examples/
-│   ├── login.example.spec.js
-│   └── pages/
-│       ├── PageConnexion.js
-│       └── PageProduits.js
 ├── templates/
 │   ├── .github/
 │   │   └── workflows/
 │   │       └── playwright.yml
 │   ├── demo/
 │   │   └── index.html
+│   ├── examples/
+│   │   ├── login.example.spec.js
+│   │   └── playwright.examples.config.js
 │   ├── fixtures/
 │   │   └── test.js
+│   ├── pages/
+│   │   ├── PageConnexion.js
+│   │   └── PageProduits.js
 │   ├── tests/
 │   │   └── example.spec.js
 │   ├── .env.example
 │   ├── .gitignore
 │   ├── package.json
-│   ├── playwright.config.js
-│   └── playwright.examples.config.js
+│   ├── package-lock.json
+│   └── playwright.config.js
 ├── SKILL.md
-└── README.md
+├── README.md
+└── LICENSE
 ```
 
 ## Quick start
@@ -56,10 +58,10 @@ cd playwright-framework-setup-assistant/templates
 ### 2. Install dependencies
 
 ```bash
-npm install
+npm ci
 ```
 
-This installs the project dependencies and creates or updates `package-lock.json`.
+This installs the exact dependency versions recorded in `package-lock.json`.
 
 ### 3. Install Chromium
 
@@ -83,7 +85,7 @@ cp .env.example .env
 
 Edit `.env` and set values for the application you are testing. The Playwright configurations load this file through `dotenv`.
 
-Never commit `.env`, real passwords, API keys, or other secrets. The repository's `.gitignore` excludes local environment files while keeping `.env.example` available as a template.
+Never commit `.env`, real passwords, API keys, or other secrets. The template's `.gitignore` excludes local environment files while keeping `.env.example` available as a template.
 
 The example login test expects `TEST_USERNAME` and `TEST_PASSWORD`. Use test-only credentials and do not put real credentials in the example file.
 
@@ -136,9 +138,9 @@ The default `BASE_URL` is `http://localhost:3000`. Set `BASE_URL` in `.env` to t
 
 ### Example configuration
 
-`playwright.examples.config.js` discovers files matching `*.example.spec.js` in the repository-level `examples/` directory. This keeps illustrative examples separate from the default test suite.
+`examples/playwright.examples.config.js` discovers files matching `*.example.spec.js` in the `examples/` directory. This keeps illustrative examples separate from the default test suite.
 
-When adapting the templates for a new project, copy the examples you need and update their imports and paths to match your chosen project structure.
+The example configuration is stored alongside the example specs. Its paths are relative to the copied `templates/` directory, so the template does not rely on a separate repository-level `examples/` folder.
 
 ## Architecture
 
@@ -152,7 +154,7 @@ Place the tests that belong to your application in `tests/`. Keep test names des
 
 ### Page Object Model
 
-The files in `examples/pages/` demonstrate how to encapsulate page locators and user interactions in Page Object classes. They are illustrative examples, not mandatory pages for every project.
+The files in `pages/` demonstrate how to encapsulate page locators and user interactions in Page Object classes. They are illustrative examples, not mandatory pages for every project.
 
 ### Environment variables
 
@@ -179,12 +181,23 @@ To activate it in a project, place the workflow under the repository-root `.gith
 
 ## Using the templates in another project
 
-1. Copy the contents of `templates/` into the root of your new project.
-2. Copy the example files you want from `examples/` and adapt their paths and imports.
-3. Run `npm install` and install the required Playwright browser.
-4. Create and configure `.env`.
-5. Replace demo assertions and selectors with behavior from your application.
-6. Run the tests and review the HTML report.
+The `templates/` directory is designed to be copied as a self-contained starting point.
+
+1. Copy the entire contents of `templates/` into the root of your new project.
+2. Keep the directory structure unchanged, including `examples/`, `pages/`, `fixtures/`, and `tests/`.
+3. Run `npm ci` to install the dependencies declared in `package-lock.json`.
+4. Install the required Playwright browser with `npx playwright install chromium`.
+5. Create and configure `.env` from `.env.example`.
+6. List the example tests with:
+
+   ```bash
+   npm run test:examples -- --list
+   ```
+
+7. Adapt the example login test, Page Objects, selectors, and test data to your application.
+8. Run the tests and review the HTML report.
+
+The example login test is only a template. It requires a compatible application and valid test credentials before it can be executed successfully.
 
 ## Security and good practices
 
@@ -197,4 +210,4 @@ To activate it in a project, place the workflow under the repository-root `.gith
 
 ## Current validation scope
 
-The included static demo test has been executed successfully in the development environment. The example login test has been syntax-checked and discovered by its dedicated Playwright configuration, but its end-to-end behavior still needs to be validated against a compatible running application.
+The included static demo test has been executed successfully in the development environment. The example login test has been discovered by its dedicated Playwright configuration and in an independent copy of the `templates/` directory, but its end-to-end behavior still needs to be validated against a compatible running application.
