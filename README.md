@@ -198,7 +198,3 @@ To activate it in a project, place the workflow under the repository-root `.gith
 ## Current validation scope
 
 The included static demo test has been executed successfully in the development environment. The example login test has been syntax-checked and discovered by its dedicated Playwright configuration, but its end-to-end behavior still needs to be validated against a compatible running application.
-
-## License
-
-To be determined.
