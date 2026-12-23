@@ -1,14 +1,11 @@
-
 const { test, expect } = require("../fixtures/test");
-const path = require("path");
-const { pathToFileURL } = require("url");
 
 test.describe("Tests de démonstration", () => {
-  test("Vérifier que la page d'accueil est accessible et correctement structurée", async ({ page }) => {
-    const fichierAccueil = path.resolve(__dirname, "../demo/index.html");
-    const urlAccueil = pathToFileURL(fichierAccueil).href;
+  test("La page d'accueil est accessible et correctement structurée", async ({ page }) => {
+    const response = await page.goto("/");
 
-    await page.goto(urlAccueil);
+    expect(response).not.toBeNull();
+    expect(response.status()).toBe(200);
 
     await expect(page).toHaveTitle("Application de démonstration");
 
@@ -23,7 +20,14 @@ test.describe("Tests de démonstration", () => {
     );
 
     const compatMode = await page.evaluate(() => document.compatMode);
-
     expect(compatMode).toBe("CSS1Compat");
+  });
+
+  test("Une route inexistante retourne une réponse 404", async ({ page }) => {
+    const response = await page.goto("/route-inexistante");
+
+    expect(response).not.toBeNull();
+    expect(response.status()).toBe(404);
+    await expect(page.locator("body")).toContainText("404 - Page introuvable");
   });
 });
