@@ -34,7 +34,8 @@ playwright-framework-setup-assistant/
 │   │   └── workflows/
 │   │       └── playwright.yml
 │   ├── demo/
-│   │   └── index.html
+│   │   ├── index.html
+│   │   └── server.js
 │   ├── examples/
 │   │   ├── login.example.spec.js
 │   │   └── playwright.examples.config.js
@@ -173,9 +174,7 @@ Do not assume that every assistant automatically discovers or executes this file
 
 `playwright.config.js` discovers tests in `tests/`. It configures Chromium, retries in CI, HTML and list reporters, and failure artifacts.
 
-The default `BASE_URL` is `http://localhost:3000`.
-
-The included test in `tests/example.spec.js` opens the local static file at `demo/index.html`, so it does not require an application server.
+The default demo tests use `http://127.0.0.1:3000`. Playwright starts the small Node.js HTTP server in `demo/server.js` automatically through the `webServer` configuration and waits for it to become available. The server serves `demo/index.html` at `/` and returns HTTP 404 for unknown routes.
 
 ### Example configuration
 
@@ -209,6 +208,9 @@ Keep secrets out of source code and version control. In CI, configure required v
 
 The main configuration enables:
 
+- An automatically started local demo server
+- Explicit test, assertion, action, and navigation timeouts
+- A dedicated `test-results/` output directory
 - List and HTML reporters
 - Screenshots on test failure
 - Video retained on failure
