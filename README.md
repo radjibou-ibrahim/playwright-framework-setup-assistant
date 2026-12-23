@@ -38,6 +38,7 @@ playwright-framework-setup-assistant/
 │   │   └── server.js
 │   ├── examples/
 │   │   ├── login.example.spec.js
+│   │   ├── products.example.spec.js
 │   │   └── playwright.examples.config.js
 │   ├── fixtures/
 │   │   └── test.js
@@ -95,7 +96,7 @@ cp .env.example .env
 
 Edit `.env` and set values for the application you are testing.
 
-The example login test expects `TEST_USERNAME` and `TEST_PASSWORD`. Use test-only credentials.
+The example login test expects `TEST_USERNAME` and `TEST_PASSWORD`. Use test-only credentials. Page selectors and accessible labels are defined in the Page Objects rather than `.env`.
 
 Never commit `.env`, real passwords, API keys, or other secrets.
 
@@ -125,7 +126,7 @@ Run the example tests:
 npm run test:examples
 ```
 
-The example login test requires a running application with a compatible `/login` page and a successful login flow that navigates to a URL containing `dashboard`.
+The example login test requires a running application with a compatible `/login` page and a successful login flow that navigates to a URL containing `dashboard`. The products example requires a compatible `/products` page with the expected product heading, product list, and cart counter test IDs.
 
 Configure `BASE_URL`, `TEST_USERNAME`, and `TEST_PASSWORD` in `.env` before running it.
 
@@ -180,7 +181,7 @@ The default demo tests use `http://127.0.0.1:3000`. Playwright starts the small 
 
 `examples/playwright.examples.config.js` discovers files matching `*.example.spec.js` in the `examples/` directory.
 
-This keeps illustrative examples separate from the default test suite.
+This keeps illustrative examples separate from the default test suite. The login and products examples require a compatible application under test; they are not expected to pass against the included static demo page.
 
 ## Architecture
 
