@@ -1,6 +1,8 @@
 # Playwright Framework Setup Assistant
 
-A reusable starting point for building and maintaining browser automation projects with **Playwright Test**, **JavaScript**, and **CommonJS**. The repository combines an AI assistant skill, framework templates, and illustrative examples.
+A reusable starting point for building and maintaining browser automation projects with **Playwright Test**, **JavaScript**, and **CommonJS**.
+
+This repository combines an AI assistant skill (`SKILL.md`) with self-contained Playwright framework templates and illustrative examples.
 
 > The templates are starting points. Adapt the application URL, selectors, test data, and expected behavior to the application under test.
 
@@ -8,13 +10,20 @@ A reusable starting point for building and maintaining browser automation projec
 
 - Playwright Test setup with Chromium
 - JavaScript / CommonJS project configuration
-- Generic Playwright test and assertion exports
+- Reusable test fixtures
 - Page Object Model examples
 - Environment-variable loading with `dotenv`
 - HTML reporting, screenshots, video, and traces
 - Separate configurations for framework tests and examples
 - A GitHub Actions workflow template
-- The assistant instructions in `SKILL.md`
+- AI assistant instructions in `SKILL.md`
+
+## Prerequisites
+
+- Node.js 20 or later
+- npm
+- Git
+- An AI coding assistant that can read and follow Markdown instructions (optional, for using `SKILL.md`)
 
 ## Repository structure
 
@@ -69,7 +78,7 @@ This installs the exact dependency versions recorded in `package-lock.json`.
 npx playwright install chromium
 ```
 
-On Linux environments that are missing operating-system libraries, install the browser dependencies with:
+On Linux environments that are missing operating-system libraries:
 
 ```bash
 sudo npx playwright install-deps chromium
@@ -83,11 +92,11 @@ Create your local environment file:
 cp .env.example .env
 ```
 
-Edit `.env` and set values for the application you are testing. The Playwright configurations load this file through `dotenv`.
+Edit `.env` and set values for the application you are testing.
 
-Never commit `.env`, real passwords, API keys, or other secrets. The template's `.gitignore` excludes local environment files while keeping `.env.example` available as a template.
+The example login test expects `TEST_USERNAME` and `TEST_PASSWORD`. Use test-only credentials.
 
-The example login test expects `TEST_USERNAME` and `TEST_PASSWORD`. Use test-only credentials and do not put real credentials in the example file.
+Never commit `.env`, real passwords, API keys, or other secrets.
 
 ## Running tests
 
@@ -115,7 +124,11 @@ Run the example tests:
 npm run test:examples
 ```
 
-The example login test requires a running application with a compatible `/login` page and a successful login flow that navigates to a URL containing `dashboard`. Configure `BASE_URL`, `TEST_USERNAME`, and `TEST_PASSWORD` in `.env` before running it. The example is not expected to pass against the included static demo page.
+The example login test requires a running application with a compatible `/login` page and a successful login flow that navigates to a URL containing `dashboard`.
+
+Configure `BASE_URL`, `TEST_USERNAME`, and `TEST_PASSWORD` in `.env` before running it.
+
+The example login test is not expected to pass against the included static demo page.
 
 Other useful commands:
 
@@ -126,7 +139,33 @@ npm run test:ui
 npm run test:report
 ```
 
-The HTML report is generated in `playwright-report/`. Open it with `npm run test:report` after a test run.
+The HTML report is generated in `playwright-report/`.
+
+## Using the AI assistant skill
+
+`SKILL.md` contains instructions for an AI assistant to help create, configure, improve, and troubleshoot a Playwright automation framework.
+
+### Basic usage
+
+1. Open or clone this repository.
+2. Provide `SKILL.md` to your AI coding assistant as project instructions.
+3. Ask the assistant to help set up or improve a Playwright JavaScript project.
+4. Let the assistant inspect the existing project before proposing changes.
+5. Review generated changes and execute the relevant tests.
+
+### Using the skill with different assistants
+
+The skill is written as a Markdown instruction file and can be adapted to assistants such as:
+
+- Claude Code
+- Cursor
+- GitHub Copilot
+- OpenAI Codex
+- Other AI coding assistants that support project instructions or custom Markdown guidance
+
+The exact installation method depends on the assistant. Place or reference `SKILL.md` according to the instruction-file mechanism supported by your tool.
+
+Do not assume that every assistant automatically discovers or executes this file.
 
 ## Configuration
 
@@ -134,31 +173,37 @@ The HTML report is generated in `playwright-report/`. Open it with `npm run test
 
 `playwright.config.js` discovers tests in `tests/`. It configures Chromium, retries in CI, HTML and list reporters, and failure artifacts.
 
-The default `BASE_URL` is `http://localhost:3000`. Set `BASE_URL` in `.env` to the URL of your application. The included test in `tests/example.spec.js` opens the local static file at `demo/index.html`, so it does not require an application server.
+The default `BASE_URL` is `http://localhost:3000`.
+
+The included test in `tests/example.spec.js` opens the local static file at `demo/index.html`, so it does not require an application server.
 
 ### Example configuration
 
-`examples/playwright.examples.config.js` discovers files matching `*.example.spec.js` in the `examples/` directory. This keeps illustrative examples separate from the default test suite.
+`examples/playwright.examples.config.js` discovers files matching `*.example.spec.js` in the `examples/` directory.
 
-The example configuration is stored alongside the example specs. Its paths are relative to the copied `templates/` directory, so the template does not rely on a separate repository-level `examples/` folder.
+This keeps illustrative examples separate from the default test suite.
 
 ## Architecture
 
 ### Tests
 
-Place the tests that belong to your application in `tests/`. Keep test names descriptive and assert user-visible behavior rather than implementation details.
+Place application tests in `tests/`. Use descriptive test names and assert user-visible behavior rather than implementation details.
 
 ### Fixtures
 
-`fixtures/test.js` re-exports Playwright's `test` and `expect`. It is intentionally generic. Add project-specific fixtures only when they provide clear reuse.
+`fixtures/test.js` re-exports Playwright's `test` and `expect`. Add project-specific fixtures only when they provide clear reuse.
 
 ### Page Object Model
 
-The files in `pages/` demonstrate how to encapsulate page locators and user interactions in Page Object classes. They are illustrative examples, not mandatory pages for every project.
+The files in `pages/` demonstrate how to encapsulate page locators and user interactions in Page Object classes.
+
+They are illustrative examples, not mandatory pages for every project.
 
 ### Environment variables
 
-Use `process.env` to read values loaded from `.env`. Keep secrets out of source code and version control. In CI, configure the required values using the platform's protected variables or secrets.
+Use `process.env` to read values loaded from `.env`.
+
+Keep secrets out of source code and version control. In CI, configure required values using protected variables or secrets.
 
 ## Reports and debugging
 
@@ -169,7 +214,13 @@ The main configuration enables:
 - Video retained on failure
 - Trace collection on the first retry
 
-Use `npm run test:debug` for interactive debugging or `npm run test:ui` to use Playwright's UI mode.
+Use:
+
+```bash
+npm run test:debug
+npm run test:ui
+npm run test:report
+```
 
 ## Continuous integration
 
@@ -177,27 +228,26 @@ A GitHub Actions workflow template is provided at:
 
 `templates/.github/workflows/playwright.yml`
 
-To activate it in a project, place the workflow under the repository-root `.github/workflows/` directory. Review its Node.js version, install commands, target application availability, and `BASE_URL` configuration before relying on it in CI. The template is provided for adaptation; its presence under `templates/` does not activate a workflow in this repository.
+To activate it in another project, place the workflow under the repository-root `.github/workflows/` directory.
+
+Review its Node.js version, install commands, target application availability, and `BASE_URL` configuration before relying on it in CI.
+
+Its presence under `templates/` does not activate a workflow in this repository.
 
 ## Using the templates in another project
 
 The `templates/` directory is designed to be copied as a self-contained starting point.
 
 1. Copy the entire contents of `templates/` into the root of your new project.
-2. Keep the directory structure unchanged, including `examples/`, `pages/`, `fixtures/`, and `tests/`.
-3. Run `npm ci` to install the dependencies declared in `package-lock.json`.
-4. Install the required Playwright browser with `npx playwright install chromium`.
-5. Create and configure `.env` from `.env.example`.
-6. List the example tests with:
-
-   ```bash
-   npm run test:examples -- --list
-   ```
-
-7. Adapt the example login test, Page Objects, selectors, and test data to your application.
+2. Keep the directory structure unchanged.
+3. Run `npm ci`.
+4. Install Chromium with `npx playwright install chromium`.
+5. Create `.env` from `.env.example`.
+6. List the example tests with `npm run test:examples -- --list`.
+7. Adapt the example login test, Page Objects, selectors, and test data.
 8. Run the tests and review the HTML report.
 
-The example login test is only a template. It requires a compatible application and valid test credentials before it can be executed successfully.
+The example login test requires a compatible application and valid test credentials before it can be executed successfully.
 
 ## Security and good practices
 
@@ -208,6 +258,26 @@ The example login test is only a template. It requires a compatible application 
 - Keep tests independent and avoid relying on execution order.
 - Review and adapt the templates before using them in a real project.
 
+## Contributing
+
+Contributions, suggestions, and bug reports are welcome.
+
+1. Fork the repository.
+2. Create a branch for your changes.
+3. Make focused changes and update the documentation when necessary.
+4. Run the relevant tests.
+5. Submit a pull request describing the changes and validation performed.
+
+Please avoid including real credentials, personal data, or other secrets in issues and pull requests.
+
 ## Current validation scope
 
-The included static demo test has been executed successfully in the development environment. The example login test has been discovered by its dedicated Playwright configuration and in an independent copy of the `templates/` directory, but its end-to-end behavior still needs to be validated against a compatible running application.
+The included static demo test has been executed successfully in the development environment.
+
+The example login test has been discovered by its dedicated Playwright configuration and in an independent copy of the `templates/` directory.
+
+Its end-to-end behavior still needs to be validated against a compatible running application.
+
+## License
+
+This project is distributed under the MIT License. See the [LICENSE](LICENSE) file for details.
