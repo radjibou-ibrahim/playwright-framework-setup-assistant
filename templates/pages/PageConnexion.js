@@ -1,23 +1,19 @@
+const { expect } = require("@playwright/test");
 
 class PageConnexion {
   constructor(page) {
     this.page = page;
 
-    this.champNomUtilisateur = page.getByLabel(
-      process.env.USERNAME_LABEL || "Username"
-    );
+    this.champNomUtilisateur = page.getByLabel("Username");
+    this.champMotDePasse = page.getByLabel("Password");
+    this.boutonConnexion = page.getByRole("button", { name: "Login" });
+    this.messageErreur = page.getByTestId("login-error");
+  }
 
-    this.champMotDePasse = page.getByLabel(
-      process.env.PASSWORD_LABEL || "Password"
-    );
-
-    this.boutonConnexion = page.getByRole("button", {
-      name: process.env.LOGIN_BUTTON_LABEL || "Login"
-    });
-
-    this.messageErreur = page.locator(
-      process.env.LOGIN_ERROR_SELECTOR || '[data-testid="login-error"]'
-    );
+  async verifierFormulaireVisible() {
+    await expect(this.champNomUtilisateur).toBeVisible();
+    await expect(this.champMotDePasse).toBeVisible();
+    await expect(this.boutonConnexion).toBeVisible();
   }
 
   async seConnecter(nomUtilisateur, motDePasse) {
@@ -27,7 +23,7 @@ class PageConnexion {
   }
 
   async obtenirMessageErreur() {
-    return await this.messageErreur.textContent();
+    return this.messageErreur;
   }
 }
 
