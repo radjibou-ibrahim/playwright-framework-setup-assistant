@@ -1,23 +1,13 @@
+const { expect } = require("@playwright/test");
 
 class PageProduits {
   constructor(page) {
     this.page = page;
 
-    this.titreProduits = page.getByRole("heading", {
-      name: process.env.PRODUCTS_HEADING || "Products"
-    });
-
-    this.listeProduits = page.locator(
-      process.env.PRODUCTS_LIST_SELECTOR || '[data-testid="products-list"]'
-    );
-
-    this.compteurPanier = page.locator(
-      process.env.CART_COUNTER_SELECTOR || '[data-testid="cart-count"]'
-    );
-
-    this.boutonPanier = page.getByRole("link", {
-      name: process.env.CART_LINK_LABEL || "Cart"
-    });
+    this.titreProduits = page.getByRole("heading", { name: "Products" });
+    this.listeProduits = page.getByTestId("products-list");
+    this.compteurPanier = page.getByTestId("cart-count");
+    this.boutonPanier = page.getByRole("link", { name: "Cart" });
   }
 
   async ouvrirPanier() {
@@ -25,13 +15,19 @@ class PageProduits {
   }
 
   async obtenirNombreProduitsPanier() {
-    return await this.compteurPanier.textContent();
+    const texte = await this.compteurPanier.textContent();
+    const nombre = Number.parseInt((texte || "").trim(), 10);
+
+    if (Number.isNaN(nombre)) {
+      throw new Error("Le compteur du panier ne contient pas un nombre valide.");
+    }
+
+    return nombre;
   }
 
   async verifierAffichageProduits() {
-    await this.titreProduits.waitFor({
-      state: "visible"
-    });
+    await expect(this.titreProduits).toBeVisible();
+    await expect(this.listeProduits).toBeVisible();
   }
 }
 
